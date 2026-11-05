@@ -44,11 +44,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1793645774,
-        "narHash": "sha256-th91ZujMTu08y9a803nCPBRHY6Tc7NxWalU8EMnGEdQ=",
+        "lastModified": 1793819460,
+        "narHash": "sha256-3kMblHdLV/r9lzzGNjtB26Z/m24o7An8GJTcu8PKDAE=",
         "owner": "of-the-stars",
         "repo": "doomsday",
-        "rev": "f9f6a11895085b826a0da1df091da81c42e075c2",
+        "rev": "232c842b0830983ac57ec8d2414cea8e5adb6869",
         "type": "github"
       },
       "original": {
