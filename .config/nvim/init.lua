@@ -207,6 +207,7 @@ require('lazydev').setup()
 install 'nvim-treesitter/nvim-treesitter'
 require 'nvim-treesitter-config'
 
+-- TODO: Make it so that LSPs are defined in a file of their own
 -- LSP!!!
 install 'neovim/nvim-lspconfig'
 require 'lsp-config'

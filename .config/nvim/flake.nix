@@ -2,7 +2,7 @@
   description = "Neovim wrapper";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs";
   };
 
   outputs =
@@ -26,7 +26,7 @@
           };
 
           runtimePackages = with pkgs; [
-            # nix-doc
+            clang-tools
             coreutils
             curl
             fd
@@ -35,7 +35,6 @@
             gnutar
             lazygit
             lua-language-server
-            tree-sitter
             nil
             nixd
             nixfmt
@@ -43,11 +42,12 @@
             rust-analyzer
             stylua
             tinymist
-            clang-tools
+            tree-sitter
             typst
             typstyle
             wl-clipboard
             xdg-utils
+            zoxide
           ];
 
           plugins = with pkgs.vimPlugins; [
@@ -56,6 +56,8 @@
             catppuccin-nvim
             conform-nvim
             flatten-nvim
+            fzf-vim
+            fzf-wrapper
             gitsigns-nvim
             lazydev-nvim
             mini-comment
@@ -65,11 +67,11 @@
             mini-tabline
             nvim-lspconfig
             nvim-treesitter.withAllGrammars
-            # nvim-treesitter-context
             plenary-nvim
             telescope-nvim
             toggleterm-nvim
             which-key-nvim
+            zoxide-vim
           ];
 
           rtp = pkgs.symlinkJoin {
