@@ -4,7 +4,17 @@ sudo -v
 set -o pipefail
 set -e
 
-declare -a directories=("Audio" "Documents" "dotfiles" "Downloads" "Log4Stell" "Music" "Pictures" "Programs" "Videos")
+declare -a directories=(
+    "Audio" 
+    "Documents" 
+    "dotfiles" 
+    "Downloads" 
+    "Log4Stell" 
+    "Music" 
+    "Pictures" 
+    "Programs" 
+    "Videos"
+)
 
 picker() {
     fzf \
@@ -25,13 +35,15 @@ picker() {
 
 partition="$(fd --full-path "$(lsblk --output NAME,SIZE,TYPE,MOUNTPOINT | rg -e 'part' | picker --border-label ' Choose which device partition to use '| awk '{print $1}' | sd '([^A-Za-z0-9])' "$1")" /dev)"
 
-mountpoint="$(mktemp --directory)"
+mountpoint="$(mktemp --directory -t backup.XXXXXX)"
 
 sudo mount "$partition" "$mountpoint"
 
 backupDirectory="$(eza -1 -D --absolute=on "$mountpoint" | picker --border-label ' Choose which directory to back up into ' | sd '([^A-Za-z0-9/.])' "$1")"
 
 userToBackup="$(eza -1 -D --absolute=on /home | picker --border-label ' Choose which user to back up ')"
+
+echo "Backing up" $userToBackup "into" $backupDirectory ", which is on" $partition "mounted on" $mountpoint
 
 printf "$userToBackup/%s\0" "${directories[@]}" | xargs -0 -I _ sudo rsync --delete --human-readable --progress --modify-window=1 --filter=':- .gitignore' -rtvL _ "$backupDirectory"
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
 # Directory where to store temporary data
 TMP_DIR="/tmp/rmpc"
