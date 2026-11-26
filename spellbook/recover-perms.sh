@@ -15,6 +15,6 @@ declare -a directories=(
 
 for dir in "${directories[@]}"
 do 
-    fd . $dir --type directory --exec "chmod u+rwx"
-    fd . $dir --type file --exec "chmod u+rw"
+    fd . $dir --type directory --exec "chmod u=rwx"
+    fd . $dir --type file --exec "chmod u=rw"
 done
