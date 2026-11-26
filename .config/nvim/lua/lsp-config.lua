@@ -39,6 +39,6 @@ vim.lsp.enable 'tinymist'
 
 vim.lsp.enable 'clangd'
 
-vim.lsp.config 'html'
+vim.lsp.enable 'html'
 
-vim.lsp.config 'cssls'
+vim.lsp.enable 'cssls'
