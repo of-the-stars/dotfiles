@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+#! nix-shell -i bash -p nmap
 
 temp="$(mktemp -t "knock-knock-result.XXXXXX")"
 IP_ADDR="$(ip address | rg inet | awk '{print $2}' | sed '3q;d')"

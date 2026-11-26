@@ -38,3 +38,12 @@ vim.lsp.config['tinymist'] = {
 vim.lsp.enable 'tinymist'
 
 vim.lsp.enable 'clangd'
+
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+capabilities.textDocument.completion.completionItem.snippetSupport = true
+vim.lsp.config('html', {
+  capabilities = capabilities,
+})
+vim.lsp.config('cssls', {
+  capabilities = capabilities,
+})

@@ -40,6 +40,7 @@
             nixfmt
             ripgrep
             rust-analyzer
+            vscode-langservers-extracted
             stylua
             tinymist
             tree-sitter

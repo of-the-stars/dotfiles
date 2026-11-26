@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+#! nix-shell -i bash -p nmap ripgrep
 
 temp="$(mktemp -t "whos-there-result.XXXXXX")"
 
