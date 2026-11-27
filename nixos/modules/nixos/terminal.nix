@@ -71,6 +71,7 @@ in
           rename # Perl rename
           ripgrep # Modern `grep`
           rsync # Sync drives
+          rustup
           rustup # Rust toolchain manager
           sd # sed alternative
           sshfs

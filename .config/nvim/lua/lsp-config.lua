@@ -14,10 +14,6 @@ vim.keymap.set('n', '<leader>ch', function()
 end, { desc = 'Toggle Inlay [H]ints' })
 vim.keymap.set('n', '<leader>cl', '<cmd>lsp enable<CR>', { desc = 'Enable [L]SP' })
 
-vim.lsp.enable 'lua_ls'
-vim.lsp.enable 'nil_ls'
-vim.lsp.enable 'nixd'
-
 vim.lsp.config['rust-analyzer'] = {
   settings = {
     ['rust-analyzer'] = {
@@ -27,18 +23,20 @@ vim.lsp.config['rust-analyzer'] = {
     },
   },
 }
-vim.lsp.enable 'rust-analyzer'
-
 vim.lsp.config['tinymist'] = {
   settings = {
     exportPdf = 'onSave',
     semanticTokens = 'disable',
   },
 }
-vim.lsp.enable 'tinymist'
 
-vim.lsp.enable 'clangd'
-
-vim.lsp.enable 'html'
-
-vim.lsp.enable 'cssls'
+vim.lsp.enable {
+  'lua_ls',
+  'nil_ls',
+  'nixd',
+  'rust-analyzer',
+  'tinymist',
+  'clangd',
+  'html',
+  'cssls',
+}
