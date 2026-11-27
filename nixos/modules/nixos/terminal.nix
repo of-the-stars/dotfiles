@@ -43,6 +43,7 @@ in
       ++ (
         with pkgs;
         [
+          cargo # Manage rust projects
           cargo-generate # Generate rust projects
           cargo-info # Get info on crates
           dust # Modern `du`
@@ -71,7 +72,6 @@ in
           rename # Perl rename
           ripgrep # Modern `grep`
           rsync # Sync drives
-          rustup
           rustup # Rust toolchain manager
           sd # sed alternative
           sshfs
