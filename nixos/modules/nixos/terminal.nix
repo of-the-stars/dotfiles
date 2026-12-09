@@ -43,6 +43,7 @@ in
       ++ (
         with pkgs;
         [
+          bitwarden-cli
           cargo # Manage rust projects
           cargo-generate # Generate rust projects
           cargo-info # Get info on crates

@@ -11,10 +11,11 @@
 
   config = lib.mkIf config.modules.networking-tools.enable {
     environment.systemPackages = with pkgs; [
+      nmap
+      proton-vpn
+      qbittorrent
       traceroute
       wireshark
-      qbittorrent
-      nmap
     ];
   };
 }
