@@ -13,6 +13,7 @@
     environment.systemPackages = with pkgs; [
       nmap
       proton-vpn
+      proton-vpn-cli
       qbittorrent
       traceroute
       wireshark
