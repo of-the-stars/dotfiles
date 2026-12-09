@@ -84,7 +84,6 @@ in
         ++ lib.optionals config.modules.terminal.extra.enable [
           # stow # Manage symlinks
           asciinema # Record your terminal session
-          bitwarden-cli
           bsdgames # NetBSD games!
           cmatrix # Just a glitch
           cowsay # Moo!
