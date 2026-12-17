@@ -47,6 +47,7 @@ in
           cargo # Manage rust projects
           cargo-generate # Generate rust projects
           cargo-info # Get info on crates
+          dix # Nix diff tool
           dust # Modern `du`
           exif # Analyze and manipulate image metadata
           eza # Modern `ls`

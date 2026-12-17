@@ -90,7 +90,10 @@
         enable = true;
       };
 
-      initContent = builtins.readFile ./../../../.zshrc;
+      initContent = (builtins.readFile ./../../../.zshrc) + ''
+        niri-session
+        wpaperctl set /etc/wallpaper.png
+      '';
     };
 
     starship = {
