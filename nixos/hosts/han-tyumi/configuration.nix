@@ -353,17 +353,17 @@ in
     ++ (with pkgs; [
       firefox # Web browser
       git
-      # nautilus
-      # openssl
-      # prismlauncher
-      # signal-desktop
-      # tor
-      # typst
-      # usbutils
-      # zathura # Document viewer
+      nautilus
+      openssl
+      prismlauncher
+      signal-desktop
+      tor
+      typst
+      usbutils
+      zathura # Document viewer
     ])
     ++ (with pkgsUnstable; [
-      # discord-development
-      # obsidian
+      discord-development
+      obsidian
     ]);
 }
