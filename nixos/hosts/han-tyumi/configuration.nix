@@ -398,6 +398,7 @@ in
     ++ (with pkgs; [
       android-file-transfer
       android-tools
+      caligula
       firefox # Web browser
       fractal # Matrix chat app
       halloy
@@ -414,7 +415,6 @@ in
       stellarium
       tor
       typst
-      usbimager
       usbutils
       vmware-workstation # Industry standard hypervisor
       zathura # Document viewer
