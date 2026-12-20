@@ -47,7 +47,7 @@ in
     # Modules from files
     [
       ./configuration.nix
-      # ./hardware-configuration.nix
+      ./hardware-configuration.nix
     ]
     # Modules from flake inputs
     ++ [

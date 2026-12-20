@@ -16,8 +16,8 @@ in
     ./../../modules/nixos/kde-config.nix
   ];
 
-  modules = {
-    kde-config.enable = true;
+  nixosModules = {
+    kdeConfig.enable = true;
   };
 
   nixpkgs.config.allowUnfree = true;
@@ -63,6 +63,8 @@ in
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
+
+    kernelPackages = pkgs.linuxPackages_latest;
   };
 
   documentation = {

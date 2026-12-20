@@ -14,12 +14,13 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    # Enable Plasma
     services = {
       desktopManager.plasma6.enable = true;
 
-      # Default display manager for Plasma
-      displayManager.plasma-login-manager.enable = true;
+      displayManager = {
+        plasma-login-manager.enable = true;
+        sddm.enable = true;
+      };
     };
 
     environment.plasma6.excludePackages = with pkgs.kdePackages; [
