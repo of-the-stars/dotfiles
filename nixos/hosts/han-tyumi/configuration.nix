@@ -20,14 +20,10 @@ in
     inputs.catppuccin.nixosModules.catppuccin
   ];
 
-  modules = {
-    niri-config.enable = true;
-
-    terminal.extra.enable = true;
-    media-tools = {
-      enable = true;
-      extra.enable = true;
-    };
+  nixosModules = {
+    terminal.enable = true;
+    mediaTools.enable = true;
+    niriConfig.enable = true;
   };
 
   catppuccin = {
@@ -208,18 +204,6 @@ in
 
     blueman.enable = true;
 
-    # Better tty
-    kmscon = {
-      enable = false;
-      hwRender = true;
-      useXkbConfig = true;
-
-      extraConfig = ''
-        font-name=roboto-mono
-        font-size=18
-      '';
-    };
-
     # Enable tlp for laptop power management
     tlp = {
       enable = true;
@@ -244,7 +228,6 @@ in
     pipewire = {
       enable = true;
       audio.enable = true;
-      jack.enable = true;
       pulse.enable = true;
       socketActivation = true;
       wireplumber.enable = true;
@@ -346,40 +329,12 @@ in
   programs = {
     kdeconnect.enable = true;
     steam.enable = true;
-
-    # # Forgot that this is for the weak
-    # nix-ld = {
-    #   enable = true;
-    #   libraries = with pkgs; [
-    #     # Add missing dynamic libraries for unpackaged programs here
-    #   ];
-    # };
   };
 
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
-
-  virtualisation.vmware = {
-    host.enable = true;
-    guest.enable = true;
-  };
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # # VR shit
-  # services.monado.enable = true;
-  # programs.alvr = {
-  #   enable = true;
-  #   openFirewall = true;
-  # };
 
   environment.systemPackages =
     let
@@ -396,32 +351,19 @@ in
       nvim
     ]
     ++ (with pkgs; [
-      android-file-transfer
-      android-tools
-      caligula
       firefox # Web browser
-      fractal # Matrix chat app
-      halloy
-      libreoffice-fresh
-      lm_sensors
-      mtpfs
-      nautilus
-      nwg-look
-      onlyoffice-desktopeditors
-      openssl
-      organicmaps
-      prismlauncher
-      signal-desktop
-      stellarium
-      tor
-      typst
-      usbutils
-      vmware-workstation # Industry standard hypervisor
-      zathura # Document viewer
-      zotero # Citation aggregator
+      git
+      # nautilus
+      # openssl
+      # prismlauncher
+      # signal-desktop
+      # tor
+      # typst
+      # usbutils
+      # zathura # Document viewer
     ])
     ++ (with pkgsUnstable; [
-      discord-development
-      obsidian
+      # discord-development
+      # obsidian
     ]);
 }

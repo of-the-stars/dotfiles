@@ -20,18 +20,18 @@
   ];
 
   config = {
-    modules.terminal.enable = lib.mkDefault true;
-    modules.terminal.extra.enable = lib.mkDefault false;
+    nixosModules.terminal.enable = lib.mkDefault false;
+    nixosModules.terminal.extra.enable = lib.mkDefault false;
 
-    modules.media-tools.enable = lib.mkDefault true;
-    modules.media-tools.extra.enable = lib.mkDefault false;
+    nixosModules.mediaTools.enable = lib.mkDefault false;
+    nixosModules.mediaTools.extra.enable = lib.mkDefault false;
 
-    modules.networking-tools.enable = lib.mkDefault true;
-    modules.system-security.enable = lib.mkDefault false;
-    modules.virtual-machines.enable = lib.mkDefault false;
+    nixosModules.networkingTools.enable = lib.mkDefault false;
+    nixosModules.systemSecurity.enable = lib.mkDefault false;
+    nixosModules.virtualMachines.enable = lib.mkDefault false;
 
     # Makes each host choose their desktop setup
-    modules.kde-config.enable = lib.mkDefault false;
-    modules.niri-config.enable = lib.mkDefault false;
+    nixosModules.kdeConfig.enable = lib.mkDefault false;
+    nixosModules.niriConfig.enable = lib.mkDefault false;
   };
 }

@@ -4,12 +4,15 @@
   lib,
   ...
 }:
+let
+  cfg = config.nixosModules.systemSecurity;
+in
 {
   options = {
-    modules.system-security.enable = lib.mkEnableOption "Enable rigorous authentication";
+    nixosModules.systemSecurity.enable = lib.mkEnableOption "Enable rigorous authentication";
   };
 
-  config = lib.mkIf config.modules.system-security.enable {
+  config = lib.mkIf cfg.enable {
 
     services = {
       gnome.gnome-keyring.enable = true;

@@ -30,13 +30,14 @@
     };
 
     home = {
-      file.".config/kdeglobals" = {
-        text = ''
-          ${builtins.readFile "${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors"}
-        '';
-      };
+      # file.".config/kdeglobals" = {
+      #   text = ''
+      #     ${builtins.readFile "${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors"}
+      #   '';
+      # };
 
       pointerCursor = {
+        enable = true;
         x11.enable = true;
         gtk.enable = true;
         package = pkgs.catppuccin-cursors.mochaBlue;

@@ -10,13 +10,15 @@ let
     inherit (pkgs.stdenv.hostPlatform) system;
     inherit (config.nixpkgs) config;
   };
+
+  cfg = config.nixosModules.niriConfig;
 in
 {
   options = {
-    modules.niri-config.enable = lib.mkEnableOption "Enables the niri window manager";
+    nixosModules.niriConfig.enable = lib.mkEnableOption "Enables the niri window manager";
   };
 
-  config = lib.mkIf config.modules.niri-config.enable {
+  config = lib.mkIf cfg.enable {
     programs.niri =
       let
         niriFromFlake = inputs.niri.packages.${pkgs.hostPlatform.system}.default;

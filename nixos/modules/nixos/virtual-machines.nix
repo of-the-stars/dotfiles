@@ -5,12 +5,15 @@
   stellae,
   ...
 }:
+let
+  cfg = config.nixosModules.virtualMachines;
+in
 {
   options = {
-    modules.virtual-machines.enable = lib.mkEnableOption "Enable virtual machine tools";
+    nixosModules.virtualMachines.enable = lib.mkEnableOption "Enable virtual machine tools";
   };
 
-  config = lib.mkIf config.modules.virtual-machines.enable {
+  config = lib.mkIf cfg.enable {
     virtualisation = {
       virtualbox.host.enable = true;
       libvirtd.enable = true;

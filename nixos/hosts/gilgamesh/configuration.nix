@@ -73,7 +73,7 @@ in
   };
 
   system = {
-    stateVersion = "26.05";
+    stateVersion = "26.11";
   };
 
   hardware = {
@@ -149,7 +149,6 @@ in
     pipewire = {
       enable = true;
       audio.enable = true;
-      jack.enable = true;
       pulse.enable = true;
       socketActivation = true;
       wireplumber.enable = true;

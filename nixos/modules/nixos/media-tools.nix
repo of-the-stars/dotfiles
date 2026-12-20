@@ -11,14 +11,15 @@ let
     inherit (config.nixpkgs) config;
   };
 
+  cfg = config.nixosModules.mediaTools;
 in
 {
   options = {
-    modules.media-tools.enable = lib.mkEnableOption "Enable media tools";
-    modules.media-tools.extra.enable = lib.mkEnableOption "Enables extra media tools";
+    nixosModules.mediaTools.enable = lib.mkEnableOption "Enable media tools";
+    nixosModules.mediaTools.extra.enable = lib.mkEnableOption "Enables extra media tools";
   };
 
-  config = lib.mkIf config.modules.media-tools.enable {
+  config = lib.mkIf cfg.enable {
     environment.systemPackages =
       (with pkgs; [
         dvgrab # DV Camcorder Video Capture

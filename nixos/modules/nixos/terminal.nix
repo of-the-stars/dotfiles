@@ -10,14 +10,16 @@ let
     inherit (pkgs.stdenv.hostPlatform) system;
     inherit (config.nixpkgs) config;
   };
+
+  cfg = config.nixosModules.terminal;
 in
 {
   options = {
-    modules.terminal.enable = lib.mkEnableOption "Enables terminal emulator and terminal applications";
-    modules.terminal.extra.enable = lib.mkEnableOption "Enables extra terminal applications";
+    nixosModules.terminal.enable = lib.mkEnableOption "Enables terminal emulator and terminal applications";
+    nixosModules.terminal.extra.enable = lib.mkEnableOption "Enables extra terminal applications";
   };
 
-  config = lib.mkIf config.modules.terminal.enable {
+  config = lib.mkIf cfg.enable {
     environment.variables = {
       SUDO_EDITOR = "nvim";
       EDITOR = "nvim";
@@ -83,7 +85,7 @@ in
           wl-clipboard # Manage system clipboard from the command line
           zoxide # A better `cd`
         ]
-        ++ lib.optionals config.modules.terminal.extra.enable [
+        ++ lib.optionals cfg.extra.enable [
           # stow # Manage symlinks
           asciinema # Record your terminal session
           bsdgames # NetBSD games!
@@ -96,7 +98,6 @@ in
           mdbook # Create markdown books
           nix-search-cli # Search nixpkgs
           procs # Modern `ps`
-          python3 # Python interpreter
           ripgrep-all
           screen # Terminal multiplexer, although I just use it for serial ports
           tldr # Community-maintained manpage alternative with examples
