@@ -16,7 +16,7 @@ in
     modules.niri-config.enable = lib.mkEnableOption "Enables the niri window manager";
   };
 
-  config = {
+  config = lib.mkIf config.modules.niri-config.enable {
     programs.niri =
       let
         niriFromFlake = inputs.niri.packages.${pkgs.hostPlatform.system}.default;

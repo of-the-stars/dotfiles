@@ -131,7 +131,7 @@ in
     # this value at the release version of the first install of this system.
     # Before changing this value read the documentation for this option
     # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-    stateVersion = "26.05"; # Did you read the comment?
+    stateVersion = "26.11"; # Did you read the comment?
   };
 
   hardware = {
@@ -396,14 +396,8 @@ in
       nvim
     ]
     ++ (with pkgs; [
-      # globalprotect-openconnect
-      # kdePackages.marble
-      # qgis
-      # qjackctl
-      # signal-export
       android-file-transfer
       android-tools
-      discord
       firefox # Web browser
       fractal # Matrix chat app
       halloy
@@ -420,12 +414,14 @@ in
       stellarium
       tor
       typst
+      usbimager
       usbutils
       vmware-workstation # Industry standard hypervisor
       zathura # Document viewer
       zotero # Citation aggregator
     ])
     ++ (with pkgsUnstable; [
+      discord-development
       obsidian
     ]);
 }
