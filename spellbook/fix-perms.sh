@@ -15,6 +15,6 @@ declare -a directories=(
 
 for dir in "${directories[@]}"
 do 
-    fd . $dir --type directory --exec "chmod 755"
+    fd . $dir --type directory --exec "chmod 733"
     fd . $dir --type file --exec "chmod 644"
 done
