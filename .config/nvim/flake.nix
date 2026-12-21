@@ -31,6 +31,7 @@
             curl
             fd
             fzf
+            gcc
             git
             gnutar
             lazygit
@@ -40,12 +41,12 @@
             nixfmt
             ripgrep
             rust-analyzer
-            vscode-langservers-extracted
             stylua
             tinymist
             tree-sitter
             typst
             typstyle
+            vscode-langservers-extracted
             wl-clipboard
             xdg-utils
             zoxide

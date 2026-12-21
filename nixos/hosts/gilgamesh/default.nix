@@ -30,10 +30,6 @@ let
         home.homeDirectory = "/home/${username}";
       };
     };
-
-  veilaConfig = {
-    programs.veila.enable = true;
-  };
 in
 {
   specialArgs = {
@@ -54,8 +50,5 @@ in
       # Home manager
       inputs.home-manager.nixosModules.home-manager
       (makeHomeManagerConfig gila)
-      # Veila
-      inputs.veila.nixosModules.default
-      veilaConfig
     ];
 }

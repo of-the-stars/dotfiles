@@ -13,11 +13,12 @@ let
 in
 {
   imports = [
-    ./../../modules/nixos/kde-config.nix
+    ./../../modules/nixos
   ];
 
   nixosModules = {
     kdeConfig.enable = true;
+    terminal.enable = true;
   };
 
   nixpkgs.config.allowUnfree = true;
@@ -222,23 +223,11 @@ in
       ]
       ++ (with pkgs; [
         firefox
-        git # The distributed VCS
         kitty # Terminal Emulator
-        lazygit # TUI for `git`
         prismlauncher
       ])
       ++ (with pkgsUnstable; [
         discord-development
       ]);
-
-    variables = {
-      SUDO_EDITOR = "nvim";
-      EDITOR = "nvim";
-      VISUAL = "nvim";
-      SYSTEMD_EDITOR = "nvim";
-      TERM = "kitty";
-      TERMINAL = "kitty.desktop";
-      PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
-    };
   };
 }
