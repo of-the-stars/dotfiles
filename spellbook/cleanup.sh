@@ -5,5 +5,3 @@
 sudo rm /nix/var/nix/gcroots/auto/*
 
 sudo nix-collect-garbage -d
-
-. "$HOME"/dotfiles/spellbook/rebuild.sh
